@@ -1,0 +1,17 @@
+# Bases de datos SQLite (>100 MB, exceden el límite estándar de GitHub)
+*.db
+*.sqlite
+*.sqlite3
+
+# Entornos y cachés de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Archivos temporales del sistema operativo
+.DS_Store
+Thumbs.db

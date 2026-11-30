@@ -1,0 +1,805 @@
+{
+  "tiempo_total_seg": 128.47,
+  "caso_a_fraude": {
+    "etl": {
+      "transacciones_brutas_db": 4284000,
+      "transacciones_unicas_db": 4200000,
+      "duplicados_transacciones_db": 84000,
+      "tasa_fraude_db_pct": 6.124,
+      "clientes_brutos": 502500,
+      "clientes_limpios": 500000,
+      "duplicados_clientes": 2500,
+      "comercios_brutos": 50250,
+      "comercios_limpios": 50000,
+      "duplicados_comercios": 250,
+      "muestra_modelado": 344000,
+      "centinelas_corruptos_detectados": {
+        "clientes": {
+          "ingreso_anual": 7622,
+          "score_buro": 7475
+        },
+        "comercios": {
+          "riesgo_historico": 766
+        },
+        "transacciones_muestra": {
+          "monto": 5099
+        }
+      },
+      "cadenas_normalizadas": {
+        "segmento": 23447,
+        "categoria_mcc": 2422,
+        "pais": 2268,
+        "moneda": 16122,
+        "dispositivo": 16060
+      },
+      "nulos_post_limpieza_pct": {
+        "monto": 7.41,
+        "ingreso_anual": 7.36,
+        "score_buro": 7.46,
+        "riesgo_historico": 7.4
+      }
+    },
+    "modelos": {
+      "Regresion_Logistica": {
+        "pr_auc": 0.193,
+        "roc_auc": 0.7011,
+        "f1_umbral_05": 0.0446
+      },
+      "XGBoost": {
+        "pr_auc": 0.2271,
+        "roc_auc": 0.7272,
+        "f1_umbral_05": 0.0611
+      },
+      "Red_Neuronal_Backprop": {
+        "pr_auc": 0.2023,
+        "roc_auc": 0.7073,
+        "f1_umbral_05": 0.068
+      }
+    },
+    "pregunta_A1_umbral": {
+      "modelo_evaluado": "XGBoost",
+      "cumple_simultaneamente_rec80_fpr15": false,
+      "rango_factible": [],
+      "umbral_optimo_recomendado": {
+        "threshold": 0.27,
+        "recall": 0.1439,
+        "fpr": 0.0137,
+        "precision": 0.4093,
+        "f1": 0.2129
+      },
+      "mejor_umbral_con_fpr_menor_1_5pct": {
+        "threshold": 0.27,
+        "recall": 0.1439,
+        "fpr": 0.0137,
+        "precision": 0.4093,
+        "f1": 0.2129
+      },
+      "mejor_umbral_con_recall_mayor_80pct": {
+        "threshold": 0.03,
+        "recall": 0.8929,
+        "fpr": 0.7157,
+        "precision": 0.0758,
+        "f1": 0.1397
+      },
+      "evaluacion_umbral_065": {
+        "threshold": 0.65,
+        "recall": 0.0085,
+        "fpr": 0.0001,
+        "precision": 0.8182,
+        "f1": 0.0168
+      },
+      "evaluacion_umbral_082": {
+        "threshold": 0.82,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0
+      }
+    },
+    "pregunta_A2_no_linealidad": {
+      "pr_auc_regresion_logistica": 0.193,
+      "pr_auc_xgboost": 0.2271,
+      "pr_auc_red_neuronal": 0.2023,
+      "mejora_abs_lr_a_xgb": 0.0341,
+      "mejora_rel_lr_a_xgb_pct": 17.67,
+      "mejora_abs_lr_a_nn": 0.0093,
+      "mejora_rel_lr_a_nn_pct": 4.82,
+      "top_10_importancia_xgb": {
+        "num__intentos_pin": 0.4047,
+        "num__hora": 0.1296,
+        "num__monto": 0.0975,
+        "num__score_buro": 0.0329,
+        "num__riesgo_historico": 0.0277,
+        "cat__dispositivo_POS_Fisico": 0.0127,
+        "cat__moneda_Desconocido": 0.0125,
+        "cat__dispositivo_Desconocido": 0.0124,
+        "cat__segmento_Preferente": 0.0122,
+        "cat__categoria_mcc_Supermercado": 0.012
+      },
+      "interaccion_monto_madrugada_mcc": [
+        {
+          "monto_alto": 0,
+          "es_madrugada": 0,
+          "mcc_riesgo_alto": 0,
+          "count": 170615,
+          "mean": 0.036784573454854495,
+          "tasa_fraude_pct": 3.68
+        },
+        {
+          "monto_alto": 0,
+          "es_madrugada": 0,
+          "mcc_riesgo_alto": 1,
+          "count": 51368,
+          "mean": 0.04964180034262576,
+          "tasa_fraude_pct": 4.96
+        },
+        {
+          "monto_alto": 0,
+          "es_madrugada": 1,
+          "mcc_riesgo_alto": 0,
+          "count": 44742,
+          "mean": 0.08318805596531223,
+          "tasa_fraude_pct": 8.32
+        },
+        {
+          "monto_alto": 0,
+          "es_madrugada": 1,
+          "mcc_riesgo_alto": 1,
+          "count": 13576,
+          "mean": 0.11851797289334119,
+          "tasa_fraude_pct": 11.85
+        },
+        {
+          "monto_alto": 1,
+          "es_madrugada": 0,
+          "mcc_riesgo_alto": 0,
+          "count": 38862,
+          "mean": 0.08051567083526324,
+          "tasa_fraude_pct": 8.05
+        },
+        {
+          "monto_alto": 1,
+          "es_madrugada": 0,
+          "mcc_riesgo_alto": 1,
+          "count": 11732,
+          "mean": 0.11268325946130242,
+          "tasa_fraude_pct": 11.27
+        },
+        {
+          "monto_alto": 1,
+          "es_madrugada": 1,
+          "mcc_riesgo_alto": 0,
+          "count": 10095,
+          "mean": 0.18216939078751856,
+          "tasa_fraude_pct": 18.22
+        },
+        {
+          "monto_alto": 1,
+          "es_madrugada": 1,
+          "mcc_riesgo_alto": 1,
+          "count": 3010,
+          "mean": 0.2578073089700997,
+          "tasa_fraude_pct": 25.78
+        }
+      ],
+      "interaccion_monto_madrugada_pin": [
+        {
+          "monto_alto": 0,
+          "es_madrugada": 0,
+          "pin_fallido": 0,
+          "count": 210765,
+          "mean": 0.03335942874765734,
+          "tasa_fraude_pct": 3.34
+        },
+        {
+          "monto_alto": 0,
+          "es_madrugada": 0,
+          "pin_fallido": 1,
+          "count": 11218,
+          "mean": 0.16001069709395616,
+          "tasa_fraude_pct": 16.0
+        },
+        {
+          "monto_alto": 0,
+          "es_madrugada": 1,
+          "pin_fallido": 0,
+          "count": 55434,
+          "mean": 0.0777681567269185,
+          "tasa_fraude_pct": 7.78
+        },
+        {
+          "monto_alto": 0,
+          "es_madrugada": 1,
+          "pin_fallido": 1,
+          "count": 2884,
+          "mean": 0.3536754507628294,
+          "tasa_fraude_pct": 35.37
+        },
+        {
+          "monto_alto": 1,
+          "es_madrugada": 0,
+          "pin_fallido": 0,
+          "count": 48016,
+          "mean": 0.07576641119626791,
+          "tasa_fraude_pct": 7.58
+        },
+        {
+          "monto_alto": 1,
+          "es_madrugada": 0,
+          "pin_fallido": 1,
+          "count": 2578,
+          "mean": 0.3153607447633825,
+          "tasa_fraude_pct": 31.54
+        },
+        {
+          "monto_alto": 1,
+          "es_madrugada": 1,
+          "pin_fallido": 0,
+          "count": 12443,
+          "mean": 0.18050309410913767,
+          "tasa_fraude_pct": 18.05
+        },
+        {
+          "monto_alto": 1,
+          "es_madrugada": 1,
+          "pin_fallido": 1,
+          "count": 662,
+          "mean": 0.5574018126888217,
+          "tasa_fraude_pct": 55.74
+        }
+      ]
+    },
+    "pregunta_A3_ruido_etiqueta": {
+      "epocas_totales": 80,
+      "epoca_optima_val_loss": 15,
+      "val_loss_minimo": 0.21007,
+      "train_loss_en_optimo": 0.20805,
+      "epoca_inicio_divergencia": 16,
+      "train_loss_epoca_final": 0.19471,
+      "val_loss_epoca_final": 0.21809,
+      "brecha_final_val_minus_train": 0.02337
+    },
+    "figuras": [
+      "C:\\Desarrollo web integral\\python\\Proyecto Parcial 2\\resultados\\figuras\\figura_01_fraude_caracterizacion_interacciones.png",
+      "C:\\Desarrollo web integral\\python\\Proyecto Parcial 2\\resultados\\figuras\\figura_02_fraude_pr_auc_no_linealidad.png",
+      "C:\\Desarrollo web integral\\python\\Proyecto Parcial 2\\resultados\\figuras\\figura_03_fraude_umbral_operativo.png",
+      "C:\\Desarrollo web integral\\python\\Proyecto Parcial 2\\resultados\\figuras\\figura_04_fraude_ruido_epocas_nn.png"
+    ]
+  },
+  "caso_b_abandono": {
+    "etl": {
+      "usuarios_brutos": 804000,
+      "usuarios_limpios": 800000,
+      "duplicados_usuarios": 4000,
+      "sesiones_brutas": 3060000,
+      "sesiones_limpias": 3000000,
+      "ordenes_brutas": 1530000,
+      "ordenes_limpias": 1500000,
+      "centinelas_corruptos_detectados": {
+        "usuarios": {
+          "edad": 11949
+        },
+        "sesiones_web": {
+          "duracion_seg": 44988,
+          "paginas_vistas": 45027
+        },
+        "ordenes_compra": {
+          "total_pagado": 22691,
+          "calificacion_estrellas": 22583
+        }
+      },
+      "cadenas_normalizadas": {
+        "canal_adquisicion": 37669,
+        "dispositivo_os": 141219
+      },
+      "distribucion_clases_full": {
+        "0": 385606,
+        "1": 263492,
+        "2": 150902
+      }
+    },
+    "modelos_espacio_completo": {
+      "Regresion_Logistica": {
+        "macro_f1": 0.846,
+        "accuracy": 0.8563
+      },
+      "XGBoost": {
+        "macro_f1": 0.8652,
+        "accuracy": 0.8735
+      },
+      "Red_Neuronal_Backprop": {
+        "macro_f1": 0.8657,
+        "accuracy": 0.8745,
+        "epoca_optima": 19,
+        "val_loss_minimo": 0.29934
+      }
+    },
+    "pregunta_B1_transicion_riesgo_medio": {
+      "medias_por_clase": {
+        "tasa_rebote": {
+          "0": 0.1798,
+          "1": 0.3404,
+          "2": 0.5013
+        },
+        "duracion_promedio_sesion": {
+          "0": 284.2435,
+          "1": 227.3845,
+          "2": 170.7289
+        },
+        "paginas_promedio": {
+          "0": 7.5014,
+          "1": 5.5075,
+          "2": 3.5306
+        },
+        "num_sesiones": {
+          "0": 3.7498,
+          "1": 3.7493,
+          "2": 3.7517
+        },
+        "dias_envio_prom": {
+          "0": 2.3124,
+          "1": 4.0187,
+          "2": 5.7976
+        },
+        "tasa_devoluciones": {
+          "0": 0.0396,
+          "1": 0.1302,
+          "2": 0.2197
+        },
+        "calificacion_promedio": {
+          "0": 4.5687,
+          "1": 3.8405,
+          "2": 3.0042
+        },
+        "ticket_promedio": {
+          "0": 881.0505,
+          "1": 720.4946,
+          "2": 590.7629
+        },
+        "num_ordenes": {
+          "0": 1.8766,
+          "1": 1.872,
+          "2": 1.8762
+        },
+        "suscripcion_prime": {
+          "0": 0.4964,
+          "1": 0.2024,
+          "2": 0.0801
+        }
+      },
+      "ranking_discriminativo": [
+        {
+          "variable": "calificacion_promedio",
+          "media_clase_0": 4.5687,
+          "media_clase_1": 3.8405,
+          "media_clase_2": 3.0042,
+          "cohen_d_0_vs_1": 1.3931,
+          "cohen_d_1_vs_2": 1.4207,
+          "auc_0_vs_1": 0.8346,
+          "auc_1_vs_2": 0.8408,
+          "cohen_d_promedio": 1.4069
+        },
+        {
+          "variable": "paginas_promedio",
+          "media_clase_0": 7.5014,
+          "media_clase_1": 5.5075,
+          "media_clase_2": 3.5306,
+          "cohen_d_0_vs_1": 1.2713,
+          "cohen_d_1_vs_2": 1.5327,
+          "auc_0_vs_1": 0.8279,
+          "auc_1_vs_2": 0.8709,
+          "cohen_d_promedio": 1.402
+        },
+        {
+          "variable": "dias_envio_prom",
+          "media_clase_0": 2.3124,
+          "media_clase_1": 4.0187,
+          "media_clase_2": 5.7976,
+          "cohen_d_0_vs_1": 1.306,
+          "cohen_d_1_vs_2": 1.0467,
+          "auc_0_vs_1": 0.8299,
+          "auc_1_vs_2": 0.7794,
+          "cohen_d_promedio": 1.1763
+        },
+        {
+          "variable": "duracion_promedio_sesion",
+          "media_clase_0": 284.2435,
+          "media_clase_1": 227.3845,
+          "media_clase_2": 170.7289,
+          "cohen_d_0_vs_1": 0.5916,
+          "cohen_d_1_vs_2": 0.6691,
+          "auc_0_vs_1": 0.6766,
+          "auc_1_vs_2": 0.6988,
+          "cohen_d_promedio": 0.6304
+        },
+        {
+          "variable": "tasa_rebote",
+          "media_clase_0": 0.1798,
+          "media_clase_1": 0.3404,
+          "media_clase_2": 0.5013,
+          "cohen_d_0_vs_1": 0.627,
+          "cohen_d_1_vs_2": 0.5569,
+          "auc_0_vs_1": 0.6738,
+          "auc_1_vs_2": 0.6595,
+          "cohen_d_promedio": 0.592
+        },
+        {
+          "variable": "suscripcion_prime",
+          "media_clase_0": 0.4964,
+          "media_clase_1": 0.2024,
+          "media_clase_2": 0.0801,
+          "cohen_d_0_vs_1": 0.6481,
+          "cohen_d_1_vs_2": 0.3567,
+          "auc_0_vs_1": 0.647,
+          "auc_1_vs_2": 0.5612,
+          "cohen_d_promedio": 0.5024
+        },
+        {
+          "variable": "tasa_devoluciones",
+          "media_clase_0": 0.0396,
+          "media_clase_1": 0.1302,
+          "media_clase_2": 0.2197,
+          "cohen_d_0_vs_1": 0.426,
+          "cohen_d_1_vs_2": 0.3067,
+          "auc_0_vs_1": 0.5866,
+          "auc_1_vs_2": 0.5767,
+          "cohen_d_promedio": 0.3663
+        },
+        {
+          "variable": "ticket_promedio",
+          "media_clase_0": 881.0505,
+          "media_clase_1": 720.4946,
+          "media_clase_2": 590.7629,
+          "cohen_d_0_vs_1": 0.2907,
+          "cohen_d_1_vs_2": 0.2874,
+          "auc_0_vs_1": 0.5954,
+          "auc_1_vs_2": 0.5952,
+          "cohen_d_promedio": 0.2891
+        },
+        {
+          "variable": "num_ordenes",
+          "media_clase_0": 1.8766,
+          "media_clase_1": 1.872,
+          "media_clase_2": 1.8762,
+          "cohen_d_0_vs_1": 0.0034,
+          "cohen_d_1_vs_2": 0.0031,
+          "auc_0_vs_1": 0.5007,
+          "auc_1_vs_2": 0.5007,
+          "cohen_d_promedio": 0.0033
+        },
+        {
+          "variable": "num_sesiones",
+          "media_clase_0": 3.7498,
+          "media_clase_1": 3.7493,
+          "media_clase_2": 3.7517,
+          "cohen_d_0_vs_1": 0.0003,
+          "cohen_d_1_vs_2": 0.0013,
+          "auc_0_vs_1": 0.5001,
+          "auc_1_vs_2": 0.5004,
+          "cohen_d_promedio": 0.0008
+        }
+      ],
+      "top_10_importancia_xgb": {
+        "calificacion_promedio": 0.2579,
+        "paginas_promedio": 0.2429,
+        "dias_envio_prom": 0.1041,
+        "suscripcion_prime": 0.1009,
+        "tasa_rebote": 0.0448,
+        "dias_envio_max": 0.0417,
+        "tasa_devoluciones": 0.0278,
+        "duracion_promedio_sesion": 0.0237,
+        "num_ordenes": 0.0236,
+        "ratio_ordenes_sesiones": 0.0226
+      }
+    },
+    "pregunta_B2_pca_5_componentes": {
+      "varianza_individual_5pcs_completo_pct": [
+        19.4,
+        18.39,
+        7.74,
+        6.06,
+        5.95
+      ],
+      "varianza_acumulada_5pcs_completo_pct": 57.55,
+      "varianza_acumulada_5pcs_solo_numericas_pct": 60.48,
+      "macro_f1_lr_completo": 0.846,
+      "macro_f1_lr_pca5": 0.81,
+      "degradacion_lr_abs": 0.036,
+      "degradacion_lr_pct": 4.26,
+      "macro_f1_xgb_completo": 0.8652,
+      "macro_f1_xgb_pca5": 0.8279,
+      "degradacion_xgb_abs": 0.0373,
+      "degradacion_xgb_pct": 4.31
+    },
+    "pregunta_B3_canal_adquisicion": {
+      "tabla_fnr_por_canal": [
+        {
+          "canal": "Social_Ads",
+          "usuarios_test": 9697,
+          "abandono_alto_real": 2879,
+          "tasa_abandono_alto_pct": 29.69,
+          "fnr_lr_pct": 13.3,
+          "fnr_xgb_pct": 11.81,
+          "fnr_nn_pct": 11.29
+        },
+        {
+          "canal": "Paid_Search",
+          "usuarios_test": 10001,
+          "abandono_alto_real": 1624,
+          "tasa_abandono_alto_pct": 16.24,
+          "fnr_lr_pct": 19.4,
+          "fnr_xgb_pct": 17.06,
+          "fnr_nn_pct": 17.67
+        },
+        {
+          "canal": "Organico",
+          "usuarios_test": 9874,
+          "abandono_alto_real": 1648,
+          "tasa_abandono_alto_pct": 16.69,
+          "fnr_lr_pct": 18.33,
+          "fnr_xgb_pct": 15.66,
+          "fnr_nn_pct": 15.05
+        },
+        {
+          "canal": "Email",
+          "usuarios_test": 9964,
+          "abandono_alto_real": 1610,
+          "tasa_abandono_alto_pct": 16.16,
+          "fnr_lr_pct": 17.7,
+          "fnr_xgb_pct": 14.1,
+          "fnr_nn_pct": 14.84
+        },
+        {
+          "canal": "Referido",
+          "usuarios_test": 9815,
+          "abandono_alto_real": 1558,
+          "tasa_abandono_alto_pct": 15.87,
+          "fnr_lr_pct": 19.77,
+          "fnr_xgb_pct": 16.3,
+          "fnr_nn_pct": 15.85
+        },
+        {
+          "canal": "Desconocido",
+          "usuarios_test": 3149,
+          "abandono_alto_real": 584,
+          "tasa_abandono_alto_pct": 18.55,
+          "fnr_lr_pct": 15.41,
+          "fnr_xgb_pct": 14.55,
+          "fnr_nn_pct": 12.5
+        }
+      ],
+      "mayor_fnr_xgb_entre_canales_clave": {
+        "canal": "Paid_Search",
+        "usuarios_test": 10001,
+        "abandono_alto_real": 1624,
+        "tasa_abandono_alto_pct": 16.24,
+        "fnr_lr_pct": 19.4,
+        "fnr_xgb_pct": 17.06,
+        "fnr_nn_pct": 17.67
+      },
+      "mayor_fnr_lr_entre_canales_clave": {
+        "canal": "Paid_Search",
+        "usuarios_test": 10001,
+        "abandono_alto_real": 1624,
+        "tasa_abandono_alto_pct": 16.24,
+        "fnr_lr_pct": 19.4,
+        "fnr_xgb_pct": 17.06,
+        "fnr_nn_pct": 17.67
+      },
+      "mayor_prevalencia_abandono_alto": {
+        "canal": "Social_Ads",
+        "usuarios_test": 9697,
+        "abandono_alto_real": 2879,
+        "tasa_abandono_alto_pct": 29.69,
+        "fnr_lr_pct": 13.3,
+        "fnr_xgb_pct": 11.81,
+        "fnr_nn_pct": 11.29
+      }
+    },
+    "figuras": [
+      "C:\\Desarrollo web integral\\python\\Proyecto Parcial 2\\resultados\\figuras\\figura_05_churn_deteccion_riesgo_medio.png",
+      "C:\\Desarrollo web integral\\python\\Proyecto Parcial 2\\resultados\\figuras\\figura_06_churn_pca_degradacion_f1.png",
+      "C:\\Desarrollo web integral\\python\\Proyecto Parcial 2\\resultados\\figuras\\figura_07_churn_convergencia_modelos.png",
+      "C:\\Desarrollo web integral\\python\\Proyecto Parcial 2\\resultados\\figuras\\figura_08_churn_fnr_por_canal.png"
+    ]
+  },
+  "caso_c_red_electrica": {
+    "etl": {
+      "lecturas_brutas_db": 4590000,
+      "lecturas_unicas_db": 4500000,
+      "duplicados_lecturas_db": 90000,
+      "clima_bruto": 808000,
+      "clima_limpio": 800000,
+      "subestaciones_total": 200,
+      "subestaciones_pre_2005": 61,
+      "subestaciones_modernas": 139,
+      "muestra_modelado": 350000,
+      "voltaje_registros_con_sufijo_V": 6680,
+      "centinelas_corruptos_detectados": {
+        "telemetria_clima": {
+          "temperatura_c": 11962,
+          "humedad_pct": 11937
+        },
+        "lecturas_muestra": {
+          "voltaje_v": 5278,
+          "corriente_a": 5244,
+          "factor_potencia": 5214
+        }
+      },
+      "cadenas_normalizadas": {
+        "clima_zona": 37442,
+        "lecturas_zona": 16574
+      },
+      "umbrales_discretizacion_consumo_kwh": {
+        "clase_0_nominal": "< 133.90 kWh (< P60)",
+        "clase_1_elevada": "[133.90, 182.24) kWh (P60-P90)",
+        "clase_2_sobrecarga_critica": ">= 182.24 kWh (>= P90)"
+      },
+      "distribucion_clases_muestra": {
+        "0": 209999,
+        "1": 105000,
+        "2": 35001
+      }
+    },
+    "modelos": {
+      "Regresion_Logistica": {
+        "macro_f1": 0.7189,
+        "accuracy": 0.7945,
+        "error_rate_pct": 20.55,
+        "recall_clase_2_global": 0.4966,
+        "precision_clase_2_global": 0.7641
+      },
+      "XGBoost": {
+        "macro_f1": 0.7602,
+        "accuracy": 0.8248,
+        "error_rate_pct": 17.52,
+        "recall_clase_2_global": 0.5779,
+        "precision_clase_2_global": 0.7872
+      },
+      "Red_Neuronal_Backprop": {
+        "macro_f1": 0.7589,
+        "accuracy": 0.825,
+        "error_rate_pct": 17.5,
+        "recall_clase_2_global": 0.5619,
+        "precision_clase_2_global": 0.8025
+      }
+    },
+    "pregunta_C1_sobrecarga_critica_nn": {
+      "escenario": "Zonas Industriales (Norte_Industrial + Bajio_Manufactura) con temperatura_c > 30°C",
+      "n_lecturas_test": 2853,
+      "eventos_criticos_reales_clase_2": 825,
+      "recall_nn": 0.5964,
+      "precision_nn": 0.7948,
+      "f1_nn": 0.6814,
+      "epoca_optima_nn": 59,
+      "matriz_confusion_3x3": [
+        [
+          597,
+          190,
+          0
+        ],
+        [
+          187,
+          927,
+          127
+        ],
+        [
+          9,
+          324,
+          492
+        ]
+      ],
+      "desglose_por_zona_industrial": {
+        "Norte_Industrial": {
+          "n_lecturas_test": 1519,
+          "eventos_criticos_reales": 453,
+          "recall_nn": 0.6313,
+          "precision_nn": 0.8195,
+          "f1_nn": 0.7132
+        },
+        "Bajio_Manufactura": {
+          "n_lecturas_test": 1334,
+          "eventos_criticos_reales": 372,
+          "recall_nn": 0.5538,
+          "precision_nn": 0.763,
+          "f1_nn": 0.6417
+        }
+      }
+    },
+    "pregunta_C2_pca_loadings_fisicos": {
+      "varianza_explicada_pct": {
+        "PC1": 25.14,
+        "PC2": 25.08,
+        "PC3": 24.92,
+        "PC4": 24.86
+      },
+      "loadings": {
+        "PC1": {
+          "voltaje_v": 0.4152,
+          "corriente_a": -0.4457,
+          "factor_potencia": 0.4356,
+          "temperatura_c": 0.6671
+        },
+        "PC2": {
+          "voltaje_v": 0.5368,
+          "corriente_a": 0.6207,
+          "factor_potencia": 0.5144,
+          "temperatura_c": -0.2553
+        },
+        "PC3": {
+          "voltaje_v": -0.7044,
+          "corriente_a": 0.0186,
+          "factor_potencia": 0.7072,
+          "temperatura_c": -0.0109
+        },
+        "PC4": {
+          "voltaje_v": -0.2081,
+          "corriente_a": 0.6448,
+          "factor_potencia": -0.2135,
+          "temperatura_c": 0.6998
+        }
+      },
+      "centroides_clases_en_pca": {
+        "PC1": {
+          "0": 0.1355,
+          "1": -0.1877,
+          "2": -0.3005
+        },
+        "PC2": {
+          "0": -0.3395,
+          "1": 0.3597,
+          "2": 0.8766
+        },
+        "PC3": {
+          "0": -0.033,
+          "1": 0.0299,
+          "2": 0.065
+        },
+        "PC4": {
+          "0": -0.3449,
+          "1": 0.3901,
+          "2": 0.9356
+        }
+      },
+      "separacion_abs_clase0_vs_clase1": {
+        "PC1": 0.3232,
+        "PC2": 0.6992,
+        "PC3": 0.0629,
+        "PC4": 0.735
+      },
+      "componente_dominante_separacion_nominal_vs_elevada": "PC4"
+    },
+    "pregunta_C3_infraestructura": {
+      "comparativa": {
+        "pre_2005": {
+          "n_lecturas_test": 16019,
+          "frecuencia_eventos_criticos_pct": 9.607,
+          "consumo_promedio_kwh": 122.78,
+          "capacidad_promedio_mw": 71.72,
+          "ratio_consumo_capacidad_prom": 2.46,
+          "error_lr_pct": 20.195,
+          "error_xgb_pct": 17.086,
+          "error_nn_pct": 17.111
+        },
+        "moderna_2005_adelante": {
+          "n_lecturas_test": 36481,
+          "frecuencia_eventos_criticos_pct": 10.172,
+          "consumo_promedio_kwh": 124.22,
+          "capacidad_promedio_mw": 80.99,
+          "ratio_consumo_capacidad_prom": 2.3326,
+          "error_lr_pct": 20.701,
+          "error_xgb_pct": 17.705,
+          "error_nn_pct": 17.669
+        }
+      },
+      "chi2_pvalue_error_nn": 0.12394,
+      "chi2_pvalue_frecuencia_critica": 0.04867
+    },
+    "figuras": [
+      "C:\\Desarrollo web integral\\python\\Proyecto Parcial 2\\resultados\\figuras\\figura_09_grid_caracterizacion_zonas.png",
+      "C:\\Desarrollo web integral\\python\\Proyecto Parcial 2\\resultados\\figuras\\figura_10_grid_pca_loadings_fisicos.png",
+      "C:\\Desarrollo web integral\\python\\Proyecto Parcial 2\\resultados\\figuras\\figura_11_grid_sobrecarga_critica_nn.png",
+      "C:\\Desarrollo web integral\\python\\Proyecto Parcial 2\\resultados\\figuras\\figura_12_grid_vulnerabilidad_infraestructura.png"
+    ]
+  }
+}
